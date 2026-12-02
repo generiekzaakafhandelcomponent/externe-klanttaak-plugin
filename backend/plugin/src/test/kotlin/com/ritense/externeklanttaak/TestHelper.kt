@@ -16,13 +16,13 @@
 
 package com.ritense.externeklanttaak
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.node.ObjectNode
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.ObjectNode
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.util.UUID
 
 object TestHelper {
-    internal val objectMapper = jacksonObjectMapper().findAndRegisterModules()
+    internal val objectMapper = jacksonObjectMapper()
 
     internal val externalUrl = "https://example.com/external-url"
     internal val bsn = "999990755"
@@ -48,7 +48,7 @@ object TestHelper {
                       "verwerker_taak_id" : "fake-task-id"
                 }
                 """.trimIndent(),
-            ).deepCopy()
+            ).deepCopy() as ObjectNode
 
     internal val afgerondeKlanttaak: ObjectNode =
         objectMapper
@@ -68,7 +68,7 @@ object TestHelper {
                        "verwerker_taak_id" : "fake-task-id"
                 }
                 """.trimIndent(),
-            ).deepCopy()
+            ).deepCopy() as ObjectNode
 
     internal val verwerkteKlanttaak: ObjectNode =
         objectMapper
@@ -88,7 +88,7 @@ object TestHelper {
                        "verwerker_taak_id" : "fake-task-id"
                 }
                 """.trimIndent(),
-            ).deepCopy()
+            ).deepCopy() as ObjectNode
 
     internal val openTaakObject: JsonNode =
         objectMapper.readTree(
