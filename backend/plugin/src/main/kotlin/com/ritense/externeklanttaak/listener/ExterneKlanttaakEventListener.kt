@@ -16,7 +16,6 @@
 
 package com.ritense.externeklanttaak.listener
 
-import com.fasterxml.jackson.module.kotlin.convertValue
 import com.ritense.authorization.AuthorizationContext.Companion.runWithoutAuthorization
 import com.ritense.authorization.annotation.RunWithoutAuthorization
 import com.ritense.externeklanttaak.domain.FinalizerProcessVariables.EXTERNE_KLANTTAAK_OBJECT_URL
@@ -33,6 +32,7 @@ import com.ritense.plugin.service.PluginService
 import com.ritense.processdocument.domain.impl.OperatonProcessInstanceId
 import com.ritense.processdocument.service.ProcessDocumentService
 import com.ritense.valtimo.contract.json.MapperSingleton
+import com.ritense.valtimo.contract.json.textOrNull
 import com.ritense.valtimo.operaton.domain.OperatonTask
 import com.ritense.valtimo.security.exceptions.TaskNotFoundException
 import com.ritense.valtimo.service.OperatonProcessService
@@ -40,6 +40,7 @@ import com.ritense.valtimo.service.OperatonTaskService
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.context.event.EventListener
 import org.springframework.transaction.annotation.Transactional
+import tools.jackson.module.kotlin.convertValue
 import java.net.URI
 
 open class ExterneKlanttaakEventListener(
@@ -77,7 +78,7 @@ open class ExterneKlanttaakEventListener(
                 .findPluginConfiguration(ExterneKlanttaakPlugin::class.java) { config ->
                     config
                         .get("objectManagementConfigurationId")
-                        .textValue()
+                        .textOrNull()
                         .equals(
                             objectManagement.id.toString(),
                         )

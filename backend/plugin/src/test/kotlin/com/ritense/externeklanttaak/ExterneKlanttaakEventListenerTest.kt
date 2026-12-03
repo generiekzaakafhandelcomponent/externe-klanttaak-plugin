@@ -1,6 +1,5 @@
 package com.ritense.externeklanttaak
 
-import com.fasterxml.jackson.module.kotlin.treeToValue
 import com.ritense.document.domain.impl.JsonSchemaDocumentId
 import com.ritense.externeklanttaak.TestHelper.afgerondeTaakObject
 import com.ritense.externeklanttaak.TestHelper.objectMapper
@@ -31,6 +30,7 @@ import org.mockito.kotlin.mock
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import tools.jackson.module.kotlin.treeToValue
 import java.util.UUID
 
 class ExterneKlanttaakEventListenerTest {
