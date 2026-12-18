@@ -16,10 +16,6 @@
 
 package com.ritense.externeklanttaak.service
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
-import com.fasterxml.jackson.module.kotlin.convertValue
 import com.ritense.authorization.AuthorizationContext.Companion.runWithoutAuthorization
 import com.ritense.externeklanttaak.domain.IExterneKlanttaak
 import com.ritense.externeklanttaak.domain.IExterneKlanttaakVersion
@@ -33,12 +29,17 @@ import com.ritense.objectmanagement.service.ObjectManagementService
 import com.ritense.objecttypenapi.ObjecttypenApiPlugin
 import com.ritense.plugin.service.PluginService
 import com.ritense.valtimo.contract.json.MapperSingleton
+import com.ritense.valtimo.contract.json.textOrNull
 import com.ritense.valtimo.service.OperatonTaskService
 import com.ritense.valueresolver.ValueResolverService
 import io.github.oshai.kotlinlogging.KLogger
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.operaton.bpm.engine.delegate.DelegateExecution
 import org.operaton.bpm.engine.delegate.DelegateTask
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
+import tools.jackson.module.kotlin.convertValue
 import java.net.URI
 import java.time.LocalDate
 import java.util.UUID
@@ -155,8 +156,8 @@ open class ExterneKlanttaakService(
         val requestedValues =
             configProperties
                 .properties()
-                .filter { it.value.isTextual }
-                .mapNotNull { it.value.textValue() }
+                .filter { it.value.isString }
+                .mapNotNull { it.value.textOrNull() }
         val resolvedValues =
             valueResolverService.resolveValues(
                 execution.processInstanceId,
@@ -166,7 +167,7 @@ open class ExterneKlanttaakService(
 
         return objectMapper.convertValue(
             configProperties.properties().associate { (key, value) ->
-                key to (resolvedValues[value.textValue()] ?: value)
+                key to (resolvedValues[value.textOrNull()] ?: value)
             },
         )
     }
@@ -223,6 +224,6 @@ open class ExterneKlanttaakService(
 
     companion object {
         private val logger: KLogger = KotlinLogging.logger {}
-        private val objectMapper: ObjectMapper = MapperSingleton.get().findAndRegisterModules()
+        private val objectMapper: ObjectMapper = MapperSingleton.get()
     }
 }

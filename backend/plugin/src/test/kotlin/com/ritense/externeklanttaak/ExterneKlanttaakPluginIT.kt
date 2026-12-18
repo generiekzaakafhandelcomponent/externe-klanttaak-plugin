@@ -16,10 +16,6 @@
 
 package com.ritense.externeklanttaak
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.node.ObjectNode
-import com.fasterxml.jackson.module.kotlin.readValue
-import com.fasterxml.jackson.module.kotlin.treeToValue
 import com.ritense.BaseIntegrationTest
 import com.ritense.authorization.AuthorizationContext.Companion.runWithoutAuthorization
 import com.ritense.document.domain.impl.request.NewDocumentRequest
@@ -82,6 +78,10 @@ import org.springframework.web.reactive.function.client.ClientRequest
 import org.springframework.web.reactive.function.client.ClientResponse
 import org.springframework.web.reactive.function.client.ExchangeFunction
 import reactor.core.publisher.Mono
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.ObjectNode
+import tools.jackson.module.kotlin.readValue
+import tools.jackson.module.kotlin.treeToValue
 import java.net.URI
 import java.util.Optional
 import java.util.UUID
@@ -520,7 +520,7 @@ class ExterneKlanttaakPluginIT : BaseIntegrationTest() {
                 .createProcessDefinitionQuery()
                 .processDefinitionKey(processDefinitionKey)
                 .latestVersion()
-                .singleResult()
+                .singleResult()!!
                 .id
 
         pluginProcessLinkRepository.save(
@@ -546,7 +546,7 @@ class ExterneKlanttaakPluginIT : BaseIntegrationTest() {
                 .createProcessDefinitionQuery()
                 .processDefinitionKey(processDefinitionKey)
                 .latestVersion()
-                .singleResult()
+                .singleResult()!!
                 .id
 
         pluginProcessLinkRepository.save(

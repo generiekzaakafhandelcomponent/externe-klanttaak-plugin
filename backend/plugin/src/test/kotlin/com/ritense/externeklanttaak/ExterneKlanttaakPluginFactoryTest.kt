@@ -29,6 +29,7 @@ import org.junit.jupiter.api.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.any
 import org.mockito.kotlin.whenever
+import tools.jackson.databind.node.ObjectNode
 
 internal class ExterneKlanttaakPluginFactoryTest {
     @Test
@@ -57,7 +58,7 @@ internal class ExterneKlanttaakPluginFactoryTest {
                 MapperSingleton
                     .get()
                     .readTree(externeKlanttaakPluginProperties)
-                    .deepCopy(),
+                    .deepCopy() as ObjectNode,
                 pluginDefinition,
             )
         val plugin = factory.create(pluginConfiguration)

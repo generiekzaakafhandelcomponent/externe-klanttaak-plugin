@@ -15,11 +15,6 @@
  */
 package com.ritense.externeklanttaak.version.v1x1x0
 
-import com.fasterxml.jackson.core.JsonPointer
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
-import com.fasterxml.jackson.module.kotlin.treeToValue
 import com.ritense.externeklanttaak.domain.FinalizerProcessVariables.EXTERNE_KLANTTAAK_OBJECT_URL
 import com.ritense.externeklanttaak.domain.IExterneKlanttaak
 import com.ritense.externeklanttaak.domain.IPluginAction
@@ -32,6 +27,8 @@ import com.ritense.externeklanttaak.version.v1x1x0.ExterneKlanttaakV1x1x0.TaakSt
 import com.ritense.notificatiesapi.exception.NotificatiesNotificationEventException
 import com.ritense.plugin.service.PluginService
 import com.ritense.valtimo.contract.json.MapperSingleton
+import com.ritense.valtimo.contract.json.asTextLenient
+import com.ritense.valtimo.contract.json.textOrNull
 import com.ritense.valtimo.service.OperatonTaskService
 import com.ritense.valueresolver.ValueResolverService
 import com.ritense.zakenapi.ZaakUrlProvider
@@ -39,6 +36,11 @@ import com.ritense.zakenapi.ZakenApiPlugin
 import io.github.oshai.kotlinlogging.KLogger
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import tools.jackson.core.JsonPointer
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
+import tools.jackson.module.kotlin.treeToValue
 import java.net.MalformedURLException
 import java.net.URI
 import java.util.UUID
@@ -163,13 +165,13 @@ class CompleteExterneKlanttaakActionV1x1x0(
         }
         val documentenUris = mutableListOf<String>()
         for (documentPathNode in documentPathsNode) {
-            val documentUrlNode = dataNode.at(documentPathNode.textValue())
+            val documentUrlNode = dataNode.at(documentPathNode.textOrNull())
             if (!documentUrlNode.isMissingNode && !documentUrlNode.isNull) {
                 try {
-                    if (documentUrlNode.isTextual) {
-                        documentenUris.add(documentUrlNode.textValue())
+                    if (documentUrlNode.isString) {
+                        documentenUris.add(documentUrlNode.asString())
                     } else if (documentUrlNode.isArray) {
-                        documentUrlNode.forEach { documentenUris.add(it.textValue()) }
+                        documentUrlNode.forEach { documentenUris.add(it.asTextLenient()) }
                     } else {
                         throw NotificatiesNotificationEventException(
                             "Could not retrieve document Urls. Found invalid URL in '/documenten'. ${documentUrlNode.toPrettyString()}",

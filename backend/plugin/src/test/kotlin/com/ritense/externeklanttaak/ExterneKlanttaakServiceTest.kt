@@ -16,8 +16,6 @@
 
 package com.ritense.externeklanttaak
 
-import com.fasterxml.jackson.module.kotlin.convertValue
-import com.fasterxml.jackson.module.kotlin.treeToValue
 import com.ritense.externeklanttaak.TestHelper.afgerondeTaakObject
 import com.ritense.externeklanttaak.TestHelper.bsn
 import com.ritense.externeklanttaak.TestHelper.externalUrl
@@ -56,6 +54,8 @@ import org.mockito.kotlin.times
 import org.mockito.kotlin.whenever
 import org.operaton.bpm.engine.delegate.DelegateExecution
 import org.operaton.bpm.engine.delegate.DelegateTask
+import tools.jackson.module.kotlin.convertValue
+import tools.jackson.module.kotlin.treeToValue
 import java.net.URI
 import java.time.Instant
 import java.time.LocalDate

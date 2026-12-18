@@ -16,7 +16,6 @@
 
 package com.ritense.externeklanttaak
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.externeklanttaak.domain.IExterneKlanttaakVersion
 import com.ritense.externeklanttaak.domain.IPluginActionConfig
 import com.ritense.externeklanttaak.domain.SpecVersion
@@ -52,6 +51,7 @@ import org.mockito.kotlin.mock
 import org.mockito.kotlin.times
 import org.mockito.kotlin.whenever
 import org.operaton.bpm.engine.delegate.DelegateTask
+import tools.jackson.databind.ObjectMapper
 import java.net.URI
 import java.util.UUID
 import kotlin.test.Test
